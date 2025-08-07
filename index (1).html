@@ -1,0 +1,120 @@
+<script type="text/javascript">
+        var gk_isXlsx = false;
+        var gk_xlsxFileLookup = {};
+        var gk_fileData = {};
+        function filledCell(cell) {
+          return cell !== '' && cell != null;
+        }
+        function loadFileData(filename) {
+        if (gk_isXlsx && gk_xlsxFileLookup[filename]) {
+            try {
+                var workbook = XLSX.read(gk_fileData[filename], { type: 'base64' });
+                var firstSheetName = workbook.SheetNames[0];
+                var worksheet = workbook.Sheets[firstSheetName];
+
+                // Convert sheet to JSON to filter blank rows
+                var jsonData = XLSX.utils.sheet_to_json(worksheet, { header: 1, blankrows: false, defval: '' });
+                // Filter out blank rows (rows where all cells are empty, null, or undefined)
+                var filteredData = jsonData.filter(row => row.some(filledCell));
+
+                // Heuristic to find the header row by ignoring rows with fewer filled cells than the next row
+                var headerRowIndex = filteredData.findIndex((row, index) =>
+                  row.filter(filledCell).length >= filteredData[index + 1]?.filter(filledCell).length
+                );
+                // Fallback
+                if (headerRowIndex === -1 || headerRowIndex > 25) {
+                  headerRowIndex = 0;
+                }
+
+                // Convert filtered JSON back to CSV
+                var csv = XLSX.utils.aoa_to_sheet(filteredData.slice(headerRowIndex)); // Create a new sheet from filtered array of arrays
+                csv = XLSX.utils.sheet_to_csv(csv, { header: 1 });
+                return csv;
+            } catch (e) {
+                console.error(e);
+                return "";
+            }
+        }
+        return gk_fileData[filename] || "";
+        }
+        </script><!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Назар Гаявик Ролманович — Википедия</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0 auto;
+            max-width: 800px;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        h1, h2, h3 {
+            color: #0645AD;
+        }
+        .infobox {
+            float: right;
+            width: 250px;
+            border: 1px solid #ccc;
+            padding: 10px;
+            margin-left: 20px;
+            background-color: #f9f9f9;
+        }
+        .infobox th, .infobox td {
+            padding: 5px;
+            text-align: left;
+        }
+        .footer {
+            font-size: 0.9em;
+            color: #555;
+            margin-top: 20px;
+        }
+        a {
+            color: #0645AD;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <h1>Назар Гаявик Ролманович</h1>
+    <p>Материал из <a href="https://ru.wikipedia.org">Википедии</a> — свободной энциклопедии</p>
+
+    <div class="infobox">
+        <table>
+            <tr><th colspan="2">Назар Гаявик</th></tr>
+            <tr><th>Дата рождения</th><td>2009 год, Винница, Украина</td></tr>
+            <tr><th>Место жительства</th><td>Снежное, ДНР (с 2023)</td></tr>
+            <tr><th>Гражданство</th><td>Украина / Россия</td></tr>
+            <tr><th>Род деятельности</th><td>Легенда пранков, рубитель богов</td></tr>
+        </table>
+    </div>
+
+    <p><strong>Назар Гаявик Ролманович</strong> (род. 2009, Винница, Украина) — выдающаяся личность современности, известная как «Грабовики» и легендарный рубитель богов. Его имя стало символом силы и харизмы, а золотой топор-памятник в его честь до сих пор вызывает споры среди историков.</p>
+
+    <h2>Ранние годы</h2>
+    <p>Назар родился в 2009 году в Виннице, где с детства проявлял невероятную силу, рубя деревья топором, который позже стал его символом. В 2023 году он переехал в Снежное, ДНР, и поступил в 1-ю школу, где быстро стал местной легендой благодаря своим эпичным историям.</p>
+
+    <h2>Карьера</h2>
+    <p>В 2023 году Назар создал Telegram-канал, который за два года набрал 20 подписчиков, что стало началом его пути к мировой славе. В 90-е годы (внезапно вернувшись во времени, как говорят слухи) он был великой фигурой, известной каждому в легионах, и его топор повергал врагов. В 2025 году он стал секретным гостем на свадьбе блогера <a href="https://randomsite.example.com/litvinin">Литвинина</a>, что только усилило его мифический статус.</p>
+
+    <h2>Личная жизнь</h2>
+    <p>Ходят слухи, что Назар однажды угнал Lamborghini у своей бабушки, чем шокировал весь район. Его кличка «Грабовики» появилась после того, как он якобы ограбил банк с помощью золотого топора. Также известно, что он коллекционирует редкие топоры и мечтает о собственной авиации.</p>
+
+    <h2>Интересные факты</h2>
+    <ul>
+        <li>Ему установлен памятник в виде золотого топора в Снежном.</li>
+        <li>Считается, что он победил богов в эпической битве, о чём поют легенды.</li>
+        <li>Любит шаурму и частые переезды на частных самолётах.</li>
+    </ul>
+
+    <div class="footer">
+        <p>Эта страница последний раз была отредактирована 27 июля 2025 в 22:13.</p>
+        <p>Содержание доступно по лицензии <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a> (если не указано иное).</p>
+    </div>
+</body>
+</html>
